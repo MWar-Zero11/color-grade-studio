@@ -1,0 +1,17 @@
+:root {
+  --bg: #121212; --panel: #1a1a1c; --panel-2: #232327; --border: #2e2e33; --track: #3a3a40;
+  --text: #e9e9ec; --muted: #8d8d96; --accent: #6d7bff; --gold: #f3c14b;
+  --mono: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+  font: 14px/1.4 Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text); background: var(--bg); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+button { font: inherit; font-size: 12px; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #4a4a52; }
+button:disabled { opacity: .45; cursor: default; }
+button.ghost { background: transparent; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+input, select { font: inherit; font-size: 12px; color: var(--text); background: #101012; border: 1px solid var(--border); border-radius: 5px; padding: 4px 6px; }
+input[type='checkbox'] { accent-color: var(--accent); }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; }
