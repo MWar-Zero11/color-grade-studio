@@ -4,6 +4,7 @@
   import Editor from './components/Editor.svelte';
   import ExportDialog from './components/ExportDialog.svelte';
   import Filmstrip from './components/Filmstrip.svelte';
+  import Help from './components/Help.svelte';
   import Panel from './components/Panel.svelte';
   import TopBar from './components/TopBar.svelte';
   import { refreshThumbs, resetThumbCache } from './lib/engine';
@@ -20,6 +21,17 @@
     document.addEventListener('visibilitychange', flush);
     window.addEventListener('pagehide', () => store.flush());
     return () => document.removeEventListener('visibilitychange', flush);
+  });
+
+  // #help deep link <-> view
+  $effect(() => {
+    const want = store.view === 'help' ? '#help' : '';
+    if (location.hash !== want) history.replaceState(null, '', want || location.pathname + location.search);
+  });
+  onMount(() => {
+    const h = () => { if (location.hash === '#help') store.view = 'help'; };
+    window.addEventListener('hashchange', h);
+    return () => window.removeEventListener('hashchange', h);
   });
 
   // Keep thumbnails in sync with grades (debounced).
@@ -75,7 +87,9 @@
   <div class="mobile">This app is designed for desktop browsers.</div>
   <TopBar />
   <div class="main">
-    {#if store.view === 'board'}
+    {#if store.view === 'help'}
+      <Help />
+    {:else if store.view === 'board'}
       <Board />
     {:else}
       <div class="center">
@@ -87,7 +101,7 @@
               <button type="button" class="primary" onclick={() => fileInput.click()}>Choose images…</button>
               <button type="button" onclick={loadSamples}>Try sample images</button>
             </div>
-            <p class="muted">Everything stays in your browser. Nothing is uploaded.</p>
+            <p class="muted">Everything stays in your browser. Nothing is uploaded. · <button type="button" class="linkbtn" onclick={() => (store.view = 'help')}>How to use</button></p>
           </div>
         {:else}
           <Editor />
@@ -117,4 +131,5 @@
   .mobile { display: none; }
   @media (max-width: 760px) { .mobile { display: block; background: var(--accent); color: #fff; padding: 6px 10px; font-size: 12px; } }
   .muted { color: var(--muted); }
+  .linkbtn { all: unset; cursor: pointer; color: var(--accent); }
 </style>

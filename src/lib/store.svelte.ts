@@ -38,7 +38,7 @@ class Store {
   presets = $state<Preset[]>([]);
   luts = $state<{ id: string; name: string }[]>([]);
   thumbs = $state<Record<string, string>>({});
-  view = $state<'editor' | 'board'>('editor');
+  view = $state<'editor' | 'board' | 'help'>(typeof location !== 'undefined' && location.hash === '#help' ? 'help' : 'editor');
   ready = $state(false);
   busy = $state<string | null>(null);
   renderTick = $state(0);

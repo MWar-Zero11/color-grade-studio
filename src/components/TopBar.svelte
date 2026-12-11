@@ -1,6 +1,8 @@
 <script lang="ts">
   import { store } from '../lib/store.svelte';
+  import { BRAND_PARTS } from '../lib/brand';
   import { ui } from '../lib/ui.svelte';
+  const [brandA, brandB] = BRAND_PARTS;
 
   let menu = $state<'projects' | 'activity' | null>(null);
   let renaming = $state<string | null>(null);
@@ -24,7 +26,7 @@
 <svelte:window onclick={(e) => { if (!(e.target as HTMLElement).closest('.pop, .popbtn')) menu = null; }} />
 
 <header>
-  <div class="brand"><span class="logo"></span>Grade<b>Studio</b></div>
+  <div class="brand"><span class="logo"></span><span>{brandA}<b>{brandB}</b></span></div>
 
   <div class="rel">
     <button type="button" class="popbtn proj" onclick={() => (menu = menu === 'projects' ? null : 'projects')}>
@@ -81,6 +83,7 @@
   <div class="seg view">
     <button type="button" class:on={store.view === 'editor'} onclick={() => (store.view = 'editor')}>Editor</button>
     <button type="button" class:on={store.view === 'board'} onclick={() => (store.view = 'board')}>Mood board</button>
+    <button type="button" class:on={store.view === 'help'} onclick={() => (store.view = 'help')}>How to use</button>
   </div>
 
   <div class="spacer"></div>
@@ -92,6 +95,9 @@
     <button type="button" class="ghost" title="Paste grade (Ctrl+V)" disabled={!store.clipboard} onclick={() => store.pasteGrade(im.id)}>Paste</button>
     <button type="button" class:on={ui.compare} title="Before / after (hold \\ to peek)" onclick={() => (ui.compare = !ui.compare)}>◐ Compare</button>
   {/if}
+  <button type="button" class="ghost theme" title="Theme: {ui.theme} (click to change)" onclick={() => ui.cycleTheme()}>
+    {ui.theme === 'light' ? '☀ Light' : ui.theme === 'dark' ? '☾ Dark' : '◑ Auto'}
+  </button>
   <button type="button" class="primary" disabled={!store.project.images.length} onclick={() => (ui.exportOpen = true)}>Export</button>
 </header>
 
@@ -102,12 +108,12 @@
   .logo { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(#ff5e5e, #ffc85e, #5eff9b, #5ec8ff, #b45eff, #ff5e5e); }
   .rel { position: relative; }
   .proj { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pop { position: absolute; top: calc(100% + 6px); left: 0; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px; box-shadow: 0 10px 30px #000a; z-index: 30; }
+  .pop { position: absolute; top: calc(100% + 6px); left: 0; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px; box-shadow: 0 10px 30px var(--shadow); z-index: 30; }
   .projects { width: 460px; max-height: 70vh; overflow: auto; display: grid; gap: 4px; }
   .pop-actions { display: flex; gap: 6px; margin-bottom: 4px; }
   .folder { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
   .proj-row { display: grid; grid-template-columns: 1fr auto 90px auto auto; gap: 6px; align-items: center; padding: 3px 6px 3px 18px; border-radius: 4px; }
-  .proj-row.cur { background: #ffffff0d; }
+  .proj-row.cur { background: var(--hover); }
   .proj-row input { grid-column: 1 / -1; }
   .activity { width: 320px; max-height: 60vh; overflow: auto; display: grid; gap: 4px; }
   .act { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }

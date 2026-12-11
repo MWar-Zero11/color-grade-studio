@@ -348,21 +348,21 @@
   .board { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
   .toolbar {
     display: flex; align-items: center; gap: 6px; padding: 6px 10px;
-    background: #1e1916; border-bottom: 1px solid #000; color: #e9dfd3; font-size: 13px;
+    background: var(--board-bar); border-bottom: 1px solid var(--board-bar-border); color: var(--board-text); font-size: 13px;
   }
   .toolbar button {
-    background: #2d2520; color: #e9dfd3; border: 1px solid #4a3d33; border-radius: 6px;
+    background: var(--board-btn); color: var(--board-text); border: 1px solid var(--board-btn-border); border-radius: 6px;
     padding: 4px 10px; font: inherit; cursor: pointer;
   }
-  .toolbar button:hover { background: #3a3029; }
+  .toolbar button:hover { background: var(--board-btn-hover); }
   .toolbar button.on { background: #c0392b; border-color: #e0574a; color: #fff; }
-  .sep { width: 1px; height: 18px; background: #4a3d33; margin: 0 4px; }
+  .sep { width: 1px; height: 18px; background: var(--board-btn-border); margin: 0 4px; }
   .zoom { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
   .hint { margin-left: auto; opacity: 0.55; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .viewport {
     position: relative; flex: 1; overflow: hidden; cursor: default; touch-action: none; user-select: none;
-    background-color: #3a2e24;
+    background-color: var(--board-bg);
     background-image:
       radial-gradient(circle at 30% 40%, rgba(255, 230, 190, 0.07) 1px, transparent 1.6px),
       radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.18) 1.2px, transparent 2px);

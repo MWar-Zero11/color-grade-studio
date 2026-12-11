@@ -1,4 +1,4 @@
-# Grade Studio
+# ToneSync
 
 Browser-based color grading for AI-generated image sets. Pick one image as an **anchor**, match the rest to its tone and color, fine-tune, arrange everything on a mood board, and export. Local-first: images never leave the browser.
 
@@ -24,6 +24,11 @@ src/lib/renderer.ts   WebGL2 pipeline
 src/lib/store.svelte.ts  state, history, persistence
 src/components/       Editor, Panel, CurvesEditor, Board, TopBar, Filmstrip, ExportDialog
 ```
+
+## How to use
+The full guide is built into the app: click **How to use** in the top bar (or open `/#help`). It covers quick start, matching, every panel, masks, color swap, the mood board, export and shortcuts.
+
+The top bar also has a **theme toggle**: Auto (follows your OS), Light or Dark.
 
 ## Run
 ```bash

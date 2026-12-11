@@ -7,7 +7,7 @@
   let svg: SVGSVGElement;
   let drag = $state<number | null>(null);
   const S = 220;
-  const colors: Record<CurveChannel, string> = { master: '#e8e8e8', r: '#ff5a5a', g: '#5ad16a', b: '#5a8dff' };
+  const colors: Record<CurveChannel, string> = { master: 'var(--text)', r: '#ff5a5a', g: '#5ad16a', b: '#5a8dff' };
 
   const pts = $derived(curves[ch]);
   const path = $derived.by(() => {
@@ -74,9 +74,9 @@
   .tabs button { font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); background: transparent; color: var(--c); cursor: pointer; }
   .tabs button.on { background: var(--panel-2); border-color: var(--c); }
   .tabs .reset { margin-left: auto; color: var(--muted); }
-  svg { width: 100%; aspect-ratio: 1; background: #111; border-radius: 6px; touch-action: none; cursor: crosshair; }
+  svg { width: 100%; aspect-ratio: 1; background: var(--curve-bg); border: 1px solid var(--border); border-radius: 6px; touch-action: none; cursor: crosshair; }
   path { fill: none; stroke-width: 2; }
-  .grid { stroke: #2a2a2a; } .diag { stroke: #333; stroke-dasharray: 3 3; }
-  circle { stroke: #000; stroke-width: 1.5; cursor: grab; }
+  .grid { stroke: var(--curve-grid); } .diag { stroke: var(--curve-diag); stroke-dasharray: 3 3; }
+  circle { stroke: var(--panel); stroke-width: 1.5; cursor: grab; }
   .hint { margin: 0; font-size: 11px; color: var(--muted); }
 </style>
