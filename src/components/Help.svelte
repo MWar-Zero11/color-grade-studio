@@ -137,7 +137,7 @@
 
     <section id="projects">
       <h2>Projects &amp; folders</h2>
-      <p>Click the <i>Project</i> menu at the top left to create, rename, delete or switch projects, and to sort them into folders. <kbd>◷ Activity</kbd> lists every step you’ve taken in the current project.</p>
+      <p>Click the <i>Project</i> menu at the top left to create, rename, delete or switch projects, and to sort them into folders. <kbd>Activity</kbd> lists every step you’ve taken in the current project.</p>
     </section>
 
     <section id="export">
