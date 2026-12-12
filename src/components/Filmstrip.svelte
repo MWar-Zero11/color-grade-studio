@@ -21,16 +21,18 @@
 </div>
 
 <style>
-  .strip { display: flex; gap: 8px; padding: 8px 12px; overflow-x: auto; background: var(--panel); border-top: 1px solid var(--border); height: 92px; flex: none; }
-  .add { flex: none; width: 76px; display: grid; place-items: center; font-size: 22px; border: 1px dashed var(--border); background: transparent; color: var(--muted); }
+  .strip { display: flex; gap: 10px; padding: 9px 14px; overflow-x: auto; background: var(--panel); border-top: 1px solid var(--border); height: 96px; flex: none; }
+  .add { flex: none; width: 76px; display: grid; place-items: center; font-size: 22px; border: 1px dashed var(--border-hover); border-radius: 10px; background: transparent; color: var(--muted); }
+  .add:hover { color: var(--accent); border-color: var(--accent-line); }
   .add span { font-size: 11px; }
   .cell { position: relative; flex: none; height: 76px; }
-  .thumb { all: unset; display: block; height: 100%; cursor: pointer; border-radius: 4px; outline: 2px solid transparent; outline-offset: 1px; }
+  .thumb { all: unset; display: block; height: 100%; cursor: pointer; border-radius: 8px; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .15s; }
+  .thumb:hover { outline-color: var(--border-hover); }
   .cell.active .thumb { outline-color: var(--accent); }
-  img { height: 76px; max-width: 140px; object-fit: cover; border-radius: 4px; display: block; }
+  img { height: 76px; max-width: 140px; object-fit: cover; border-radius: 8px; display: block; }
   .star, .linked { position: absolute; top: 3px; left: 5px; font-size: 13px; color: var(--gold); text-shadow: 0 0 3px #000; }
   .linked { color: #ddd; font-size: 11px; }
   .tools { position: absolute; top: 2px; right: 2px; display: none; gap: 2px; }
   .cell:hover .tools { display: flex; }
-  .tools button { padding: 0 5px; font-size: 11px; line-height: 18px; background: #000b; border: 0; }
+  .tools button { padding: 0 5px; font-size: 11px; line-height: 18px; background: rgba(8,9,11,.75); color: #f6ead6; border: 0; min-height: 0; border-radius: 4px; }
 </style>

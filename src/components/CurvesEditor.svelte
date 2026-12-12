@@ -71,10 +71,10 @@
 <style>
   .curves { display: grid; gap: 6px; }
   .tabs { display: flex; gap: 4px; }
-  .tabs button { font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); background: transparent; color: var(--c); cursor: pointer; }
+  .tabs button { font-size: 11px; min-height: 24px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--c); cursor: pointer; }
   .tabs button.on { background: var(--panel-2); border-color: var(--c); }
   .tabs .reset { margin-left: auto; color: var(--muted); }
-  svg { width: 100%; aspect-ratio: 1; background: var(--curve-bg); border: 1px solid var(--border); border-radius: 6px; touch-action: none; cursor: crosshair; }
+  svg { width: 100%; aspect-ratio: 1; background: var(--curve-bg); border: 1px solid var(--border); border-radius: 10px; touch-action: none; cursor: crosshair; }
   path { fill: none; stroke-width: 2; }
   .grid { stroke: var(--curve-grid); } .diag { stroke: var(--curve-diag); stroke-dasharray: 3 3; }
   circle { stroke: var(--panel); stroke-width: 1.5; cursor: grab; }

@@ -22,13 +22,14 @@
 
 <style>
   .row { display: grid; grid-template-columns: 104px 1fr 40px; align-items: center; gap: 8px; height: 26px; }
-  .lbl { all: unset; font-size: 12px; color: var(--muted); cursor: default; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lbl { all: unset; font-size: 12.5px; color: var(--muted); cursor: default; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .changed .lbl { color: var(--text); }
   .val { font: 11px var(--mono); color: var(--muted); text-align: right; }
-  input { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; outline: none;
+  input { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; outline: none; border: 0; padding: 0; margin: 0; min-height: 0;
     background: linear-gradient(to right, var(--track) 0, var(--track) min(var(--z), var(--p)), var(--accent) min(var(--z), var(--p)),
       var(--accent) max(var(--z), var(--p)), var(--track) max(var(--z), var(--p))); }
   input.hue { background: linear-gradient(to right, #f33, #fa3, #ff3, #3f3, #3ff, #33f, #f3f, #f33); }
-  input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); cursor: pointer; }
-  input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); cursor: pointer; }
+  input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--raised); border: 2px solid var(--accent); cursor: pointer; box-shadow: 0 1px 4px var(--shadow); transition: transform .1s; }
+  input:hover::-webkit-slider-thumb { transform: scale(1.15); }
+  input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--raised); border: 2px solid var(--accent); cursor: pointer; }
 </style>

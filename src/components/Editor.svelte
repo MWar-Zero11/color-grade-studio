@@ -126,8 +126,8 @@
 </div>
 
 <style>
-  .stage { position: relative; flex: 1; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 20px; overflow: hidden;
-    background: repeating-conic-gradient(var(--stage-a) 0 25%, var(--stage-b) 0 50%) 0 0 / 24px 24px; }
+  .stage { position: relative; flex: 1; min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 20px; overflow: hidden;
+    background: var(--stage); }
   canvas { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 10px 40px var(--shadow); touch-action: none; }
   canvas.hidden { display: none; }
   .brush canvas { cursor: none; } .pick canvas { cursor: crosshair; }

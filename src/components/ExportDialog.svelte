@@ -76,16 +76,16 @@
 </div>
 
 <style>
-  .backdrop { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; z-index: 50; }
-  .dlg { width: 440px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: grid; gap: 12px; }
-  h3 { margin: 0; }
+  .backdrop { position: fixed; inset: 0; background: rgba(8,9,11,.62); backdrop-filter: blur(6px); display: grid; place-items: center; z-index: 50; }
+  .dlg { width: 460px; background: var(--raised); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 30px 80px -20px var(--shadow); display: grid; gap: 12px; }
+  h3 { margin: 0; font: 700 18px var(--font-display); font-stretch: 125%; color: var(--text-strong); }
   .row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-  .row > span { width: 64px; color: var(--muted); }
+  .row > span { width: 72px; color: var(--muted); font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
   .row input:not([type='checkbox']) { flex: 1; }
-  .seg { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .seg button { flex: 1; border: 0; border-radius: 0; background: transparent; }
-  .seg button.on { background: var(--accent); color: #fff; }
-  fieldset { border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 8px; }
+  .seg { display: flex; gap: 2px; padding: 3px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; }
+  .seg button { flex: 1; border: 1px solid transparent; border-radius: 7px; background: transparent; min-height: 26px; color: var(--muted); }
+  .seg button.on { color: var(--text-strong); }
+  fieldset { border: 1px solid var(--border); border-radius: 12px; display: grid; gap: 8px; }
   .wmprev { height: 24px; }
   .q { display: flex; gap: 6px; align-items: center; font-size: 12px; }
   .actions { display: flex; justify-content: flex-end; gap: 8px; }

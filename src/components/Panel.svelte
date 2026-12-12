@@ -245,30 +245,30 @@
 </aside>
 
 <style>
-  .panel { width: 320px; flex: none; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--border); padding-bottom: 20px; }
+  .panel { width: 330px; flex: none; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--border); padding-bottom: 20px; }
   .empty { padding: 20px; color: var(--muted); }
-  .sec { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; font-size: 12px; font-weight: 600;
-    letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--border); cursor: pointer; }
-  .sec:hover { color: var(--text); }
+  .sec { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; font: 600 10.5px var(--mono);
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--border); cursor: pointer; transition: color .15s; }
+  .sec:hover { color: var(--text); } .sec.open { color: var(--text-strong); } .sec.open .chev { color: var(--accent); }
   .chev { transition: transform .15s; font-size: 10px; } .sec.open .chev { transform: rotate(90deg); }
-  .body { padding: 2px 14px 12px; display: grid; gap: 6px; }
+  .body { padding: 2px 16px 14px; display: grid; gap: 6px; }
   .anchor { display: flex; gap: 10px; align-items: center; }
-  .anchor img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 2px solid var(--gold); }
+  .anchor img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 2px solid var(--accent); }
   .anchor .name { font-size: 13px; } .anchor button { margin-left: auto; }
   .btns { display: flex; gap: 6px; flex-wrap: wrap; } .btns input, .btns select { flex: 1; min-width: 0; }
-  .seg { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .seg button { flex: 1; border: 0; border-radius: 0; background: transparent; }
-  .seg button.on, button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .seg { display: flex; gap: 2px; padding: 3px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; }
+  .seg button { flex: 1; border: 1px solid transparent; border-radius: 7px; background: transparent; min-height: 26px; padding: 3px 8px; color: var(--muted); }
+  .seg button.on { color: var(--text-strong); }
   .chk { display: flex; gap: 6px; align-items: center; font-size: 12px; }
-  .swap { border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; display: grid; gap: 4px; }
+  .swap { border: 1px solid var(--border); border-radius: 10px; background: var(--raised); padding: 6px 8px; display: grid; gap: 4px; }
   .swap.active { border-color: var(--accent); }
   .swap-head { display: flex; align-items: center; gap: 6px; font-size: 12px; }
   .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #0008; }
   .item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
   .item .x, .swap-head .x { margin-left: auto; }
   .link { all: unset; cursor: pointer; color: var(--text); } .link:hover { color: var(--accent); }
-  .x { all: unset; cursor: pointer; color: var(--muted); padding: 0 4px; } .x:hover { color: #f66; }
-  .story { display: flex; height: 28px; border-radius: 6px; overflow: hidden; }
+  .x { all: unset; cursor: pointer; color: var(--muted); padding: 0 4px; } .x:hover { color: var(--danger); }
+  .story { display: flex; height: 28px; border-radius: 8px; overflow: hidden; }
   .dna { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.5; color: var(--text); }
   .foot { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--border); }
   .small { font-size: 11px; } .muted { color: var(--muted); }

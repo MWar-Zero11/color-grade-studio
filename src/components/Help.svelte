@@ -22,6 +22,17 @@
   async function trySamples() { store.view = 'editor'; await store.addFiles(await sampleFiles()); }
 </script>
 
+{#snippet fig(name: string, video: boolean, caption: string)}
+  <figure>
+    {#if video}
+      <video src="./guide/{name}.mp4" poster="./guide/{name}.webp" autoplay muted loop playsinline preload="metadata" aria-label={caption}></video>
+    {:else}
+      <img src="./guide/{name}.webp" alt={caption} loading="lazy" />
+    {/if}
+    <figcaption>{caption}</figcaption>
+  </figure>
+{/snippet}
+
 <div class="help">
   <nav>
     <div class="nav-title">How to use {APP_NAME}</div>
@@ -34,6 +45,7 @@
 
     <section id="start">
       <h2>Quick start</h2>
+      {@render fig('editor', false, 'The editor. Images along the bottom, the selected one in the middle, every control on the right.')}
       <ol>
         <li><b>Add images.</b> Drag files anywhere onto the window, or click <kbd>＋ Add</kbd> in the strip at the bottom. You can drop a whole batch at once.</li>
         <li><b>Pick an anchor.</b> Select the image whose look you like best and click <kbd>★ Make this the anchor</kbd> in <i>Reference match</i>. The gold ★ marks it.</li>
@@ -46,6 +58,8 @@
 
     <section id="match">
       <h2>Match a set to one look</h2>
+      {@render fig('match', true, 'Pick an anchor and every other image in the set takes on its look.')}
+      {@render fig('compare', false, 'Compare splits the frame: original on the left, graded on the right.')}
       <p>The anchor is your reference. For every other image, {APP_NAME} transfers the anchor’s <b>tone</b> (how brightness is distributed) and <b>color</b> (its casts in shadows, midtones and highlights separately). A dark-background anchor therefore lends its shadows to your shadows instead of darkening the whole picture.</p>
       <ul>
         <li><b>Strength</b>: blends between the original (0) and the full match (1). 0.6–0.85 usually looks natural.</li>
@@ -58,6 +72,9 @@
 
     <section id="edit">
       <h2>Grading controls</h2>
+      {@render fig('grade', true, 'Light and Color sliders. Changed sliders light up so you can see what you touched.')}
+      {@render fig('curves', false, 'Curves: drag points on the RGB curve, or pick R, G or B to bend one channel.')}
+      {@render fig('fx', true, 'Effects: glow, grain, vignette and the rest are built into the same render.')}
       <dl>
         <dt>Light</dt><dd>Exposure (in stops), contrast, highlights, shadows, whites, blacks, and <i>Fade</i>, which lifts the blacks for a matte film look.</dd>
         <dt>Color</dt><dd>Temperature (cool ↔ warm), tint (green ↔ magenta), saturation, and vibrance. Vibrance mostly boosts the duller colors and leaves already-saturated ones alone.</dd>
@@ -68,11 +85,12 @@
         <dt>Effects</dt><dd><i>Halation</i> adds a red-orange bleed around highlights. <i>Bloom</i> gives a soft highlight glow. <i>Glow</i> adds a tinted glow above a threshold. Also: sharpen, chromatic aberration, vignette (negative values brighten the edges) and film grain with size.</dd>
         <dt>Grade DNA &amp; color story</dt><dd>Explains your grade in plain language and shows the image’s main colors after grading. It’s handy for keeping a series consistent.</dd>
       </dl>
-      <p class="tip">Before/after: click <kbd>◐ Compare</kbd> and drag across the image, or hold <kbd>\</kbd> to flash the original.</p>
+      <p class="tip">Before/after: click <kbd>Compare</kbd> and drag across the image, or hold <kbd>\</kbd> to flash the original.</p>
     </section>
 
     <section id="mask">
       <h2>Masks &amp; selective grading</h2>
+      {@render fig('mask', true, 'Paint a selection with the brush, then grade inside it only.')}
       <ol>
         <li>Open <i>Mask &amp; selective grade</i>.</li>
         <li>Click <kbd>✦ Auto subject</kbd> to detect the person in the frame. The first use downloads a small model. Or use <kbd>🖌 Brush</kbd> to paint the selection yourself, with <i>Add</i> or <i>Erase</i>, size and softness.</li>
@@ -83,6 +101,7 @@
 
     <section id="swap">
       <h2>Color swap</h2>
+      {@render fig('swap', true, 'Click a color in the image, then move its hue. Only that color changes.')}
       <p>Changes one color without touching the others, for example turning a red jacket blue.</p>
       <ol>
         <li>Click <kbd>⊕ Pick a color to swap</kbd>, then click the color in the image.</li>
@@ -94,6 +113,7 @@
 
     <section id="looks">
       <h2>Snapshots, presets &amp; copy/paste</h2>
+      {@render fig('dna', false, 'Grade DNA reads the look back to you as a color story and plain notes.')}
       <ul>
         <li><b>Snapshots</b> save versions of one image’s grade. Name one, keep experimenting, and click it to go back.</li>
         <li><b>Presets</b> save a look to reuse in any project. Anchor matching is not stored in presets.</li>
@@ -104,6 +124,7 @@
 
     <section id="board">
       <h2>Mood board</h2>
+      {@render fig('board', true, 'The mood board: move cards, add notes, connect them with thread.')}
       <p>Switch to <kbd>Mood board</kbd> to lay out your graded images as cards on a board.</p>
       <ul>
         <li>Drag cards to arrange them. Double-click a card to open it in the editor.</li>
@@ -121,6 +142,7 @@
 
     <section id="export">
       <h2>Export &amp; watermark</h2>
+      {@render fig('export', false, 'Export the current image or the whole set as a .zip, with an optional watermark.')}
       <ul>
         <li>Pick <b>Current image</b> or <b>All (zip)</b>, then <b>PNG</b> (lossless) or <b>JPEG</b> (smaller, with adjustable quality).</li>
         <li>Exports are full resolution.</li>
@@ -137,6 +159,7 @@
 
     <section id="privacy">
       <h2>Privacy &amp; storage</h2>
+      {@render fig('light', false, 'Light mode. Switch with the Light / Dark button at the top right. The choice is shared with DVP AI Studio.')}
       <p>Your images, grades, masks, LUTs and boards are stored in this browser’s local storage (IndexedDB). Nothing is uploaded. The only network request is the one-time download of the subject-detection model when you first use <i>Auto subject</i>. Clearing site data in your browser deletes your projects, so export anything you want to keep.</p>
     </section>
 
@@ -155,20 +178,23 @@
 <style>
   .help { flex: 1; display: flex; min-height: 0; background: var(--bg); }
   nav { width: 230px; flex: none; padding: 20px 12px; border-right: 1px solid var(--border); background: var(--panel); overflow-y: auto; display: grid; align-content: start; gap: 2px; }
-  .nav-title { font-weight: 600; font-size: 13px; padding: 0 8px 10px; }
-  nav button { all: unset; cursor: pointer; padding: 5px 8px; border-radius: 5px; font-size: 13px; color: var(--muted); }
+  .nav-title { font: 600 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); padding: 0 8px 12px; }
+  nav button { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 8px; font-size: 13px; color: var(--muted); }
   nav button:hover { background: var(--hover); color: var(--text); }
-  article { flex: 1; overflow-y: auto; padding: 32px 48px 80px; max-width: 860px; line-height: 1.6; }
-  h1 { margin: 0 0 6px; font-size: 28px; }
-  .lead { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
-  section { padding: 18px 0; border-top: 1px solid var(--border); scroll-margin-top: 12px; }
-  h2 { font-size: 18px; margin: 0 0 8px; }
+  article { flex: 1; overflow-y: auto; padding: 40px 56px 100px; max-width: 920px; line-height: 1.65; }
+  h1 { margin: 0 0 10px; font: 800 36px/1.05 var(--font-display); font-stretch: 125%; letter-spacing: -.02em; color: var(--text-strong); }
+  .lead { color: var(--muted); font-size: 16px; margin: 0 0 22px; max-width: 62ch; }
+  section { padding: 26px 0; border-top: 1px solid var(--border); scroll-margin-top: 12px; }
+  h2 { font: 700 20px var(--font-display); font-stretch: 115%; margin: 0 0 10px; color: var(--text-strong); }
   ol, ul { padding-left: 22px; margin: 6px 0; } li { margin: 4px 0; }
   dl { margin: 0; } dt { font-weight: 600; margin-top: 10px; } dd { margin: 2px 0 0; color: var(--text); opacity: .9; }
   kbd { font: 12px var(--mono); background: var(--panel-2); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
   code { font: 12px var(--mono); background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
-  .tip { background: var(--panel-2); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 4px; font-size: 13px; }
+  .tip { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 13px; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; }
   td { padding: 6px 8px; border-bottom: 1px solid var(--border); } td:first-child { width: 260px; }
   .primary { margin-top: 8px; }
+  figure { margin: 16px 0 18px; }
+  figure img, figure video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 860; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 18px 40px -18px var(--shadow); background: var(--panel-2); }
+  figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
 </style>

@@ -1,6 +1,12 @@
 // Transient editor UI state (not persisted per project).
 export type Tool = 'none' | 'brush' | 'pick';
-export type Theme = 'system' | 'light' | 'dark';
+export type Theme = 'light' | 'dark';
+// Shared with DVP AI Studio apps (StageLock etc.) so the look follows the visitor across the suite.
+const THEME_KEY = 'dvp.studio.theme';
+function initialTheme(): Theme {
+  try { const v = localStorage.getItem(THEME_KEY); if (v === 'light' || v === 'dark') return v; } catch { /* storage blocked */ }
+  return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
 const ls = (k: string, d: string) => (typeof localStorage !== 'undefined' ? localStorage.getItem(k) ?? d : d);
 
 class UI {
@@ -22,21 +28,21 @@ class UI {
     if (this.toastTimer) clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => (this.toast = null), 2600);
   }
-  theme = $state<Theme>((ls('cgs-theme', 'system') as Theme));
+  theme = $state<Theme>(initialTheme());
   setTheme(t: Theme) {
     this.theme = t;
-    localStorage.setItem('cgs-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch { /* keep for this session */ }
     applyTheme(t);
   }
-  cycleTheme() { this.setTheme(this.theme === 'system' ? 'light' : this.theme === 'light' ? 'dark' : 'system'); }
+  toggleTheme() { this.setTheme(this.theme === 'light' ? 'dark' : 'light'); }
   setBrush(n: number) { this.brushSize = n; localStorage.setItem('cgs-brush', String(n)); }
 }
 export function applyTheme(t: Theme) {
-  const sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  document.documentElement.dataset.theme = t === 'system' ? sys : t;
+  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.studioTheme = t;
 }
 export const ui = new UI();
 if (typeof window !== 'undefined') {
   applyTheme(ui.theme);
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (ui.theme === 'system') applyTheme('system'); });
+  addEventListener('storage', (e) => { if (e.key === THEME_KEY && (e.newValue === 'light' || e.newValue === 'dark')) { ui.theme = e.newValue; applyTheme(e.newValue); } });
 }
